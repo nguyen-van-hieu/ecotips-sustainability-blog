@@ -1,0 +1,271 @@
+---
+import _ from 'lodash';
+
+const forumPosts = [
+  {
+    id: 1,
+    title: "Best composting methods for apartment living?",
+    author: "EcoSarah",
+    avatar: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg",
+    category: "Home & Garden",
+    replies: 23,
+    likes: 45,
+    timeAgo: "2 hours ago",
+    excerpt: "I'm living in a small apartment and want to start composting. What are the most effective methods that won't create odors or attract pests?",
+    tags: ["composting", "apartment", "zero-waste"]
+  },
+  {
+    id: 2,
+    title: "Solar panel installation - worth the investment?",
+    author: "GreenTech_Mike",
+    avatar: "https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg",
+    category: "Energy",
+    replies: 31,
+    likes: 67,
+    timeAgo: "4 hours ago",
+    excerpt: "Considering solar panels for my home. Looking for real experiences from people who've made the switch. What's the actual ROI?",
+    tags: ["solar", "energy", "investment"]
+  },
+  {
+    id: 3,
+    title: "Sustainable fashion brands that actually last?",
+    author: "ConsciousClara",
+    avatar: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg",
+    category: "Fashion",
+    replies: 18,
+    likes: 52,
+    timeAgo: "6 hours ago",
+    excerpt: "Tired of fast fashion falling apart. Can anyone recommend sustainable clothing brands with proven durability?",
+    tags: ["fashion", "sustainable", "quality"]
+  },
+  {
+    id: 4,
+    title: "DIY natural cleaning products that actually work",
+    author: "CleanGreenQueen",
+    avatar: "https://images.pexels.com/photos/1181519/pexels-photo-1181519.jpeg",
+    category: "Home & Garden",
+    replies: 42,
+    likes: 89,
+    timeAgo: "8 hours ago",
+    excerpt: "Share your tried-and-tested recipes for natural cleaning products. What ingredients work best for different surfaces?",
+    tags: ["cleaning", "DIY", "natural"]
+  },
+  {
+    id: 5,
+    title: "Electric vehicle charging infrastructure in rural areas",
+    author: "CountryEV",
+    avatar: "https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg",
+    category: "Transportation",
+    replies: 15,
+    likes: 28,
+    timeAgo: "12 hours ago",
+    excerpt: "Living in a rural area and considering an EV. How's the charging infrastructure outside major cities?",
+    tags: ["electric-vehicle", "rural", "infrastructure"]
+  },
+  {
+    id: 6,
+    title: "Water-saving techniques that reduced my bill by 40%",
+    author: "AquaSaver",
+    avatar: "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg",
+    category: "Water Conservation",
+    replies: 35,
+    likes: 76,
+    timeAgo: "1 day ago",
+    excerpt: "Here are the specific changes I made to cut my water usage dramatically. Some surprising results!",
+    tags: ["water-saving", "conservation", "money-saving"]
+  }
+];
+
+const categories = _.uniq(_.map(forumPosts, 'category'));
+const featuredPosts = _.take(forumPosts, 4);
+---
+
+<section id="forum" class="py-20 px-6 bg-gradient-to-br from-gray-50 to-emerald-50">
+  <div class="max-w-7xl mx-auto">
+    <!-- Section Header -->
+    <div class="text-center mb-16 animate-on-scroll">
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 font-playfair">
+        Community <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">Forum</span>
+      </h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+        Connect with like-minded individuals, share experiences, and get answers to your sustainability questions from our vibrant community.
+      </p>
+    </div>
+
+    <!-- Forum Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 animate-on-scroll">
+      <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+        <div class="text-3xl font-bold text-emerald-600 mb-2">12.5K</div>
+        <div class="text-gray-600 font-medium">Active Members</div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+        <div class="text-3xl font-bold text-teal-600 mb-2">3.2K</div>
+        <div class="text-gray-600 font-medium">Discussions</div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+        <div class="text-3xl font-bold text-green-600 mb-2">45K</div>
+        <div class="text-gray-600 font-medium">Tips Shared</div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+        <div class="text-3xl font-bold text-emerald-700 mb-2">98%</div>
+        <div class="text-gray-600 font-medium">Helpful Answers</div>
+      </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="flex flex-wrap justify-center gap-4 mb-12 animate-on-scroll">
+      <button data-name="all-forum-categories" data-description="Show all forum categories" class="forum-category-filter active bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-6 py-3 rounded-full font-medium transition-all duration-300 hover:shadow-lg transform hover:scale-105">
+        All Categories
+      </button>
+      {categories.map(category => (
+        <button data-name={`forum-${category.toLowerCase().replace(/\s+/g, '-')}-category`} data-description={`Filter forum posts by ${category}`} class="forum-category-filter bg-white text-gray-700 px-6 py-3 rounded-full font-medium transition-all duration-300 hover:bg-emerald-100 hover:text-emerald-700 transform hover:scale-105 shadow-md">
+          {category}
+        </button>
+      ))}
+    </div>
+
+    <!-- Forum Posts Grid -->
+    <div class="grid lg:grid-cols-2 gap-8 mb-12">
+      {featuredPosts.map((post, index) => (
+        <article class={`forum-post bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 animate-on-scroll`} data-category={post.category} style={`animation-delay: ${index * 150}ms`}>
+          <!-- Post Header -->
+          <div class="flex items-start justify-between mb-4">
+            <div class="flex items-center space-x-3">
+              <img src={post.avatar} alt={post.author} class="w-12 h-12 rounded-full object-cover ring-2 ring-emerald-200" />
+              <div>
+                <h3 class="font-semibold text-gray-900">{post.author}</h3>
+                <p class="text-sm text-gray-500">{post.timeAgo}</p>
+              </div>
+            </div>
+            <span class="bg-gradient-to-r from-emerald-100 to-teal-100 text-emerald-700 px-3 py-1 rounded-full text-sm font-medium">
+              {post.category}
+            </span>
+          </div>
+
+          <!-- Post Content -->
+          <h4 class="text-xl font-bold text-gray-900 mb-3 font-playfair hover:text-emerald-600 transition-colors duration-300 cursor-pointer">
+            {post.title}
+          </h4>
+          <p class="text-gray-600 mb-4 leading-relaxed">{post.excerpt}</p>
+
+          <!-- Tags -->
+          <div class="flex flex-wrap gap-2 mb-4">
+            {post.tags.map(tag => (
+              <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm hover:bg-emerald-100 hover:text-emerald-700 transition-colors duration-300 cursor-pointer">
+                #{tag}
+              </span>
+            ))}
+          </div>
+
+          <!-- Post Stats -->
+          <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+            <div class="flex items-center space-x-6">
+              <div class="flex items-center space-x-2 text-gray-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                </svg>
+                <span class="font-medium">{post.replies}</span>
+              </div>
+              <div class="flex items-center space-x-2 text-gray-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+                <span class="font-medium">{post.likes}</span>
+              </div>
+            </div>
+            <button data-name={`join-discussion-${post.id}`} data-description={`Join the discussion about ${post.title}`} class="text-emerald-600 hover:text-emerald-700 font-medium transition-colors duration-300">
+              Join Discussion →
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Create New Post Section -->
+    <div class="bg-white rounded-2xl p-8 shadow-lg animate-on-scroll">
+      <h3 class="text-2xl font-bold text-gray-900 mb-6 font-playfair">Start a New Discussion</h3>
+      <form class="space-y-6">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label for="post-title" class="block text-sm font-medium text-gray-700 mb-2">Discussion Title</label>
+            <input data-name="new-post-title" data-description="Enter the title for your new forum post" type="text" id="post-title" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors duration-300" placeholder="What would you like to discuss?">
+          </div>
+          <div>
+            <label for="post-category" class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+            <select data-name="new-post-category" data-description="Select a category for your forum post" id="post-category" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors duration-300">
+              <option>Select a category</option>
+              {categories.map(category => (
+                <option value={category}>{category}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="post-content" class="block text-sm font-medium text-gray-700 mb-2">Your Message</label>
+          <textarea data-name="new-post-content" data-description="Write the content of your forum post" id="post-content" rows="6" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors duration-300" placeholder="Share your thoughts, questions, or experiences..."></textarea>
+        </div>
+        <div>
+          <label for="post-tags" class="block text-sm font-medium text-gray-700 mb-2">Tags (optional)</label>
+          <input data-name="new-post-tags" data-description="Add tags to help categorize your post" type="text" id="post-tags" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors duration-300" placeholder="e.g., solar, composting, zero-waste">
+        </div>
+        <button data-name="submit-new-post" data-description="Submit your new forum post" type="submit" class="w-full md:w-auto bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300 hover:from-emerald-600 hover:to-teal-600 transform hover:scale-105 shadow-lg hover:shadow-xl">
+          Start Discussion
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const categoryFilters = document.querySelectorAll('.forum-category-filter');
+    const forumPosts = document.querySelectorAll('.forum-post');
+
+    // Category filtering
+    categoryFilters.forEach(filter => {
+      filter.addEventListener('click', function() {
+        // Remove active class from all filters
+        categoryFilters.forEach(f => {
+          f.classList.remove('active', 'bg-gradient-to-r', 'from-emerald-500', 'to-teal-500', 'text-white');
+          f.classList.add('bg-white', 'text-gray-700');
+        });
+        
+        // Add active class to clicked filter
+        this.classList.add('active', 'bg-gradient-to-r', 'from-emerald-500', 'to-teal-500', 'text-white');
+        this.classList.remove('bg-white', 'text-gray-700');
+        
+        const category = this.textContent.trim();
+        
+        // Show/hide posts based on category
+        forumPosts.forEach(post => {
+          if (category === 'All Categories' || post.dataset.category === category) {
+            post.style.display = 'block';
+            post.classList.add('animate-fade-in-up');
+          } else {
+            post.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Form submission
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form data
+      const title = document.getElementById('post-title').value;
+      const category = document.getElementById('post-category').value;
+      const content = document.getElementById('post-content').value;
+      const tags = document.getElementById('post-tags').value;
+      
+      if (title && category && content) {
+        // Simulate post creation
+        alert('Your discussion has been posted! Thank you for contributing to our community.');
+        form.reset();
+      } else {
+        alert('Please fill in all required fields.');
+      }
+    });
+  });
+</script>
